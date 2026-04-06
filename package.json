@@ -1,6 +1,6 @@
 {
-  "name": "auto-clipboard-sync",
-  "displayName": "Auto Clipboard Sync",
+  "name": "opencode-copy-fix",
+  "displayName": "OpenCode Copy Fix",
   "description": "Monitors a file and copies its content to clipboard automatically",
   "version": "0.0.1",
   "engines": {
@@ -17,11 +17,6 @@
           "type": "string",
           "default": "~/.local/share/opencode/clip-board.txt",
           "description": "The absolute or relative path to the file to be monitored."
-        },
-        "autoClipboard.debug": {
-          "type": "boolean",
-          "default": false,
-          "description": "When enabled, shows VS Code notifications during file events and clipboard actions."
         },
         "autoClipboard.pollInterval": {
           "type": "number",

@@ -1,0 +1,16 @@
+# VS Code Extension
+*.vsix
+
+# Dependencies
+node_modules/
+
+# Test files
+test/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/

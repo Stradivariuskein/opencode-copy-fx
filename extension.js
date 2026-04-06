@@ -1,6 +1,9 @@
 // extension.js
 const vscode = require('vscode');
 
+// Development flag - set to true to see debug notifications
+const DEBUG = false;
+
 let fileWatcher = null;
 let pollingInterval = null;
 let lastFileContent = '';
@@ -23,17 +26,15 @@ function getConfig() {
     const config = vscode.workspace.getConfiguration('autoClipboard');
     return {
         filePath: config.get('filePath', '~/.local/share/opencode/clip-board.txt'),
-        debug: config.get('debug', false),
-        pollInterval: config.get('pollInterval', 500) // milliseconds
+        pollInterval: config.get('pollInterval', 500)
     };
 }
 
 /**
- * Show debug message if debug mode is enabled
+ * Show debug message only when DEBUG is true
  */
 function showDebugMessage(message) {
-    const config = getConfig();
-    if (config.debug) {
+    if (DEBUG) {
         vscode.window.showInformationMessage(`[AutoClipboard] ${message}`);
     }
     console.log(`[AutoClipboard] ${message}`);
@@ -46,7 +47,10 @@ async function readAndCopyToClipboard(uri) {
     try {
         showDebugMessage(`Reading file: ${uri.fsPath}`);
         const document = await vscode.workspace.fs.readFile(uri);
-        const content = new TextDecoder().decode(document);
+        let content = new TextDecoder().decode(document);
+        
+        // Remove trailing newline(s) if present
+        content = content.replace(/\n+$/, '');
         
         // Check if content changed to avoid unnecessary clipboard writes
         if (content === lastFileContent) {
